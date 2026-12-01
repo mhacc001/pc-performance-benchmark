@@ -53,11 +53,11 @@ class Sampler(threading.Thread):
     def __init__(self, interval=0.5):
         super().__init__(daemon=True)
         self.interval, self.samples, self.test = interval, [], "idle"
-        self._stop = threading.Event()
+        self._halt = threading.Event()
         psutil.cpu_percent(None)
 
     def run(self):
-        while not self._stop.is_set():
+        while not self._halt.is_set():
             freq = psutil.cpu_freq()
             temp = None
             if hasattr(psutil, "sensors_temperatures"):
@@ -74,10 +74,10 @@ class Sampler(threading.Thread):
                 "mem_pct": psutil.virtual_memory().percent,
                 "temp_c": temp,
             })
-            self._stop.wait(self.interval)
+            self._halt.wait(self.interval)
 
     def stop(self):
-        self._stop.set()
+        self._halt.set()
 
 
 # ---------------------------------------------------------------- tests
