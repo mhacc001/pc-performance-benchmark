@@ -33,6 +33,24 @@ python bench.py --label my-laptop --repeats 5 --sustain 90
 python analyze.py
 ```
 
+## Results across 4 configurations
+
+| Config | CPU | 1-core hashes/s | All-core hashes/s | Memory GB/s | Disk write MB/s | Sustained change |
+|---|---|---|---|---|---|---|
+| MacBook Pro (laptop) | Intel Core i7-6820HQ, 4C/8T | 856,131 | 2,790,592 | 3.13 | 1,061 | **−36.6%** |
+| Windows Server, Balanced | AMD EPYC 9V45 VM, 2C/4T | 2,771,002 | 5,904,351 | 17.29 | 137 | +0.3% |
+| Windows Server, High performance | AMD EPYC 9V45 VM, 2C/4T | 2,809,948 | 5,629,120 | 17.21 | 128 | −1.3% |
+| Ubuntu Linux | AMD EPYC 9V74 VM, 2C/4T | 3,419,265 | 6,882,185 | 3.83 | 184 | 0.0% |
+
+**Cross-machine findings**
+
+- **The laptop throttles and the servers do not.** The servers held flat throughput for the full 90 seconds, while the laptop lost 36.6%. Data-center cooling and power delivery are built for constant full load; a thin laptop is built for short bursts.
+- **The Windows power plan made no real difference here.** High performance vs Balanced: +1.4% single-core, −4.7% all-core, about the size of the run-to-run noise. On a virtual machine the host controls clock speed and power, so the guest's power plan has little effect. On a physical laptop the same test would be expected to show a real gap, and the harness is built to measure that.
+- **A 2016 laptop SSD beats cloud VM disks on raw write speed** (1,061 vs 128–184 MB/s), because cloud disks are network-attached and throttled, while the VMs win on CPU and Windows memory bandwidth.
+- **Virtual threads add little.** Going from 2 to 4 threads added 7–9% on Windows and nothing on Linux, because each pair of threads shares one physical core.
+
+![throughput](charts/throughput.png)
+
 ## First results: MacBook Pro, Intel Core i7-6820HQ (4 cores / 8 threads)
 
 | Metric | Result |

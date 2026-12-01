@@ -117,7 +117,7 @@ for _, r in df.iterrows():
         if str(phys) in sc and str(logi) in sc:
             gain = 100 * (sc[str(logi)]["mean"] / sc[str(phys)]["mean"] - 1)
             find.append(f"**Hyper-threading on {r['config']}:** going from {phys} to {logi} workers "
-                        f"added {gain:.0f}% throughput, so the extra threads share physical cores.")
+                        f"added {abs(gain) if abs(gain)<0.5 else gain:.0f}% throughput, so the extra threads share physical cores.")
 win = df[df["config"].str.startswith("windows-")]
 if len(win) == 2:
     b = win[win["config"].str.contains("balanced")].iloc[0]
