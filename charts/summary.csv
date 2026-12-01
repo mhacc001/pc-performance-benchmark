@@ -2,4 +2,5 @@ config,cpu,cores,ram_gb,single_core,all_core,speedup,efficiency_pct,mem_gb_s,dis
 linux-ubuntu,AMD EPYC 9V74 80-Core Processor,2C/4T,16.8,3419265.156,6882184.635,2.01,50.3,3.834,184.412,0.0,1.09
 macos-intel-i7-6820hq,Intel(R) Core(TM) i7-6820HQ CPU @ 2.70GHz,4C/8T,17.2,856131.422,2790592.087,3.26,40.7,3.13,1061.183,36.6,7.86
 windows-balanced,AMD EPYC 9V45 96-Core Processor,2C/4T,17.2,2771001.681,5904350.555,2.13,53.3,17.29,137.003,0.3,2.4
+windows-cinebench-host,AMD EPYC 9V45 96-Core Processor,2C/4T,17.2,2998490.083,5814596.729,1.94,48.5,19.263,148.673,-0.9,3.14
 windows-high-performance,AMD EPYC 9V45 96-Core Processor,2C/4T,17.2,2809947.648,5629120.358,2.0,50.1,17.21,127.973,-1.3,2.54

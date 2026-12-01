@@ -51,6 +51,17 @@ python analyze.py
 
 ![throughput](charts/throughput.png)
 
+## Cross-check with Cinebench 2026
+
+To check the harness against an industry-standard tool, [`cinebench.yml`](.github/workflows/cinebench.yml) downloads the official Maxon build of Cinebench 2026 (v2026.1.3), runs its CPU tests, then runs `bench.py` on the **same** Windows machine (AMD EPYC 9V45 VM, 2 cores / 4 threads, High performance plan). Raw Cinebench output is in [`cinebench/`](cinebench/).
+
+| Tool | Single-core | Multi-core | Multi ÷ single |
+|---|---|---|---|
+| Cinebench 2026 (rendering) | 402.63 pts | 1,046.32 pts | **2.60x** |
+| bench.py (SHA-256 hashing) | 2,998,490 hashes/s | 5,814,597 hashes/s | **1.94x** |
+
+**Finding:** both tools agree the machine scales well past 1 core but well short of 4, which matches 2 physical cores with 2 threads each. Cinebench gains more from the extra threads (2.60x vs 1.94x) because rendering mixes math with memory waits, so a second thread on the same core can use the idle time. The hashing loop already keeps each core's integer units busy, so extra threads have little left to use. Which workload you benchmark with changes the multi-core story, so one synthetic test should not be used to judge a CPU on its own.
+
 ## First results: MacBook Pro, Intel Core i7-6820HQ (4 cores / 8 threads)
 
 | Metric | Result |
