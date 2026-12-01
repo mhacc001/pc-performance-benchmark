@@ -1,0 +1,45 @@
+name: cinebench
+
+# Cross-checks bench.py against the industry-standard Cinebench CPU test
+# (official Maxon download) on the same kind of Windows machine.
+on:
+  workflow_dispatch:
+
+jobs:
+  cinebench-windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install psutil
+      - name: Download Cinebench 2026 (official Maxon build)
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          Invoke-WebRequest "https://mx-app-blob-prod.maxon.net/mx-package-production/website/windows/maxon/cinebench/Cinebench2026_win_x86_64.zip" -OutFile cb.zip
+          Expand-Archive cb.zip -DestinationPath cb
+          Get-ChildItem cb -Recurse -Filter Cinebench.exe | Select-Object -First 1 -ExpandProperty FullName | Out-File cbpath.txt
+          Get-Content cbpath.txt
+      - name: Cinebench single-core
+        shell: cmd
+        run: |
+          set /p CB=<cbpath.txt
+          start "" /b /wait "%CB%" g_CinebenchCpu1Test=true g_CinebenchMinimumTestDuration=1 > cb-single.txt 2>&1
+          type cb-single.txt
+      - name: Cinebench multi-core
+        shell: cmd
+        run: |
+          set /p CB=<cbpath.txt
+          start "" /b /wait "%CB%" g_CinebenchCpuXTest=true g_CinebenchMinimumTestDuration=1 > cb-multi.txt 2>&1
+          type cb-multi.txt
+      - name: bench.py on the same machine
+        run: python bench.py --label windows-cinebench-host --repeats 3 --sustain 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cinebench
+          path: |
+            cb-*.txt
+            results/
