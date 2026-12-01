@@ -1,0 +1,2 @@
+config,cpu,cores,ram_gb,single_core,all_core,speedup,efficiency_pct,mem_gb_s,disk_write,sustained_drop_pct,worst_cv_pct
+macos-intel-i7-6820hq,Intel(R) Core(TM) i7-6820HQ CPU @ 2.70GHz,4C/8T,17.2,856131.422,2790592.087,3.26,40.7,3.13,1061.183,36.6,7.86

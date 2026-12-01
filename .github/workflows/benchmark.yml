@@ -1,0 +1,37 @@
+name: benchmark
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["bench.py", ".github/workflows/benchmark.yml"]
+
+jobs:
+  windows-power-plans:
+    # Same Windows machine, two power plans: Balanced vs High performance
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install psutil
+      - name: Balanced power plan
+        run: |
+          powercfg /setactive SCHEME_BALANCED
+          python bench.py --label windows-balanced --repeats 5 --sustain 90
+      - name: High performance power plan
+        run: |
+          powercfg /setactive SCHEME_MIN
+          python bench.py --label windows-high-performance --repeats 5 --sustain 90
+      - uses: actions/upload-artifact@v4
+        with: { name: results-windows, path: results/ }
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install psutil
+      - run: python bench.py --label linux-ubuntu --repeats 5 --sustain 90
+      - uses: actions/upload-artifact@v4
+        with: { name: results-linux, path: results/ }
