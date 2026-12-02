@@ -1,0 +1,31 @@
+name: self-adjusting benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      planner:
+        description: "rules, or claude (needs the ANTHROPIC_API_KEY secret)"
+        default: rules
+  push:
+    paths: ["agent.py", "bench.py", ".github/workflows/agent.yml"]
+
+jobs:
+  agent:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install psutil anthropic pytest
+      - name: Offline tests
+        run: python -m pytest -q tests
+      - name: Self-adjusting run (no one touches it)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python agent.py --label ${{ runner.os }}-agent --planner ${{ inputs.planner || 'rules' }} --repeats 3 --sustain 60 --max-rounds 3
+      - uses: actions/upload-artifact@v4
+        with: { name: agent-${{ runner.os }}, path: results/ }

@@ -226,7 +226,99 @@ def system_info():
     elif sysname == "Darwin":
         info["cpu_model"] = run(["sysctl", "-n", "machdep.cpu.brand_string"]) or info["cpu_model"]
         info["model"] = run(["sysctl", "-n", "hw.model"])
+        info["firmware"] = run("system_profiler SPHardwareDataType | awk -F': ' '/Boot ROM|System Firmware/ {print $2; exit}'")
+    info["drivers"] = driver_inventory(sysname)
+    info["memory_modules"] = memory_inventory(sysname)
+    info["fingerprint"] = fingerprint(info)
     return info
+
+
+def _json(text):
+    try:
+        data = json.loads(text) if text else []
+    except ValueError:
+        return []
+    return data if isinstance(data, list) else [data]
+
+
+def driver_inventory(sysname):
+    """Driver name/version for the device classes that affect performance."""
+    if sysname == "Windows":
+        cmd = ("Get-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DeviceClass -in "
+               "'DISPLAY','NET','SCSIADAPTER','HDC','PROCESSOR' -and $_.DriverVersion } | "
+               "Select-Object DeviceClass,DeviceName,DriverVersion,"
+               "@{n='DriverDate';e={if($_.DriverDate){$_.DriverDate.ToString('yyyy-MM-dd')}}} | "
+               "Sort-Object DeviceClass,DeviceName | ConvertTo-Json -Compress")
+        rows = _json(run(["powershell", "-NoProfile", "-Command", cmd]))
+        return [{"class": r.get("DeviceClass"), "device": r.get("DeviceName"),
+                 "version": r.get("DriverVersion"), "date": r.get("DriverDate")} for r in rows]
+    if sysname == "Linux":
+        out = [{"class": "KERNEL", "device": "linux", "version": platform.release(), "date": None}]
+        for kind, base in (("NET", "/sys/class/net"), ("STORAGE", "/sys/block")):
+            try:
+                names = sorted(os.listdir(base))
+            except OSError:
+                continue
+            for n in names:
+                link = os.path.join(base, n, "device", "driver")
+                if os.path.islink(link):
+                    drv = os.path.basename(os.readlink(link))
+                    ver = run(f"modinfo -F version {drv} 2>/dev/null") or platform.release()
+                    out.append({"class": kind, "device": n, "version": f"{drv} {ver}", "date": None})
+        return out
+    if sysname == "Darwin":
+        return [{"class": "OS", "device": "macOS", "version": run(["sw_vers", "-productVersion"]) + " "
+                 + run(["sw_vers", "-buildVersion"]), "date": None}]
+    return []
+
+
+def memory_inventory(sysname):
+    """Installed memory modules (slot, size, speed, part) so a RAM change shows up."""
+    if sysname == "Windows":
+        cmd = ("Get-CimInstance Win32_PhysicalMemory | Select-Object DeviceLocator,Capacity,Speed,"
+               "ConfiguredClockSpeed,Manufacturer,PartNumber | ConvertTo-Json -Compress")
+        rows = _json(run(["powershell", "-NoProfile", "-Command", cmd]))
+        return [{"slot": r.get("DeviceLocator"), "gb": round(int(r.get("Capacity") or 0) / 2**30, 1),
+                 "mhz": r.get("ConfiguredClockSpeed") or r.get("Speed"),
+                 "part": (r.get("PartNumber") or "").strip(), "maker": r.get("Manufacturer")} for r in rows]
+    if sysname == "Linux":
+        txt = run("sudo -n dmidecode -t memory 2>/dev/null")
+        mods, cur = [], None
+        for line in txt.splitlines():
+            line = line.strip()
+            if line == "Memory Device":
+                cur = {}
+                mods.append(cur)
+            elif cur is not None and ":" in line:
+                k, v = (x.strip() for x in line.split(":", 1))
+                key = {"Locator": "slot", "Size": "size", "Configured Memory Speed": "mhz",
+                       "Part Number": "part", "Manufacturer": "maker"}.get(k)
+                if key:
+                    cur[key] = v
+        return [m for m in mods if m.get("size") and "No Module" not in m["size"]]
+    if sysname == "Darwin":
+        txt = run("system_profiler SPMemoryDataType -json")
+        try:
+            items = json.loads(txt)["SPMemoryDataType"]
+        except (ValueError, KeyError):
+            return []
+        out = []
+        for bank in items:
+            for m in bank.get("_items", [bank]):
+                out.append({"slot": m.get("_name"), "size": m.get("dimm_size") or bank.get("SPMemoryDataType"),
+                            "mhz": m.get("dimm_speed"), "part": m.get("dimm_part_number"),
+                            "maker": m.get("dimm_manufacturer")})
+        return out
+    return []
+
+
+def fingerprint(info):
+    """Short hash of everything that should stay fixed between comparable runs:
+    CPU, BIOS/firmware, power plan, drivers and memory modules."""
+    keys = ("cpu_model", "cores_logical", "ram_gb", "bios", "firmware", "power_plan",
+            "cpu_governor", "drivers", "memory_modules")
+    blob = json.dumps({k: info.get(k) for k in keys}, sort_keys=True, default=str)
+    return hashlib.sha256(blob.encode()).hexdigest()[:12]
 
 
 def main():
@@ -240,6 +332,8 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     info = system_info()
     print(f"[{a.label}] {info['cpu_model']} | {info['cores_physical']}C/{info['cores_logical']}T | {info['ram_gb']} GB | {info['os']}")
+    print(f"  bios/firmware: {info.get('bios') or info.get('firmware') or '-'} | {len(info['drivers'])} drivers | "
+          f"{len(info['memory_modules'])} memory modules | fingerprint {info['fingerprint']}")
     sampler = Sampler()
     sampler.start()
     t0 = time.time()

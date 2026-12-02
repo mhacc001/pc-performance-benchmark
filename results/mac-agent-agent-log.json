@@ -1,0 +1,68 @@
+{
+ "label": "mac-agent",
+ "planner": "rules",
+ "finished": "2026-12-02T01:59:40+00:00",
+ "rounds": [
+  {
+   "round": 1,
+   "settings": {
+    "repeats": 3,
+    "sustain": 45
+   },
+   "summary": {
+    "repeats": 3,
+    "sustain_s": 45,
+    "cv_pct": {
+     "cpu_x1": 15.51,
+     "cpu_x2": 0.85,
+     "cpu_x4": 5.1,
+     "cpu_x8": 1.24,
+     "memory": 2.47
+    },
+    "worst_cv": 15.51,
+    "noisy_tests": [
+     "cpu_x1",
+     "cpu_x4"
+    ],
+    "sustained_drop_pct": 6.9,
+    "fingerprint": "432195df7a0f"
+   },
+   "decision": {
+    "stop": false,
+    "repeats": 8,
+    "sustain": 45,
+    "reason": "cpu_x1, cpu_x4 varied more than 5.0% (worst 15.51%): more repeats",
+    "planner": "rules"
+   }
+  },
+  {
+   "round": 2,
+   "settings": {
+    "repeats": 8,
+    "sustain": 45
+   },
+   "summary": {
+    "repeats": 8,
+    "sustain_s": 45,
+    "cv_pct": {
+     "cpu_x1": 2.5,
+     "cpu_x2": 1.53,
+     "cpu_x4": 2.64,
+     "cpu_x8": 2.25,
+     "memory": 3.52
+    },
+    "worst_cv": 3.52,
+    "noisy_tests": [],
+    "sustained_drop_pct": -6.6,
+    "fingerprint": "432195df7a0f"
+   },
+   "decision": {
+    "stop": true,
+    "reason": "all tests within limits; results accepted",
+    "planner": "rules"
+   }
+  }
+ ],
+ "accepted": true,
+ "final_fingerprint": "432195df7a0f"
+}
