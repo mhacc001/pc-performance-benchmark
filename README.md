@@ -13,7 +13,7 @@ A Python tool that benchmarks a computer the way a performance lab does: it runs
 | **Storage** | Sequential write (flushed to disk) and read speed in MB/s |
 | **Sustained load** (all cores, 60–90 s) | Whether performance drops over time, i.e. thermal or power throttling |
 | **Telemetry** (every 0.5 s) | CPU load, clock speed, memory use, and temperature where the OS exposes it |
-| **System info** | CPU model, cores/threads, RAM, OS; on Windows also BIOS version and active power plan (PowerShell/WMI); on Linux the CPU governor |
+| **System info** | CPU model, cores/threads, RAM, OS; BIOS/firmware version, driver versions and memory modules (slot, size, speed, part number); on Windows the active power plan (PowerShell/WMI); on Linux the CPU governor |
 
 Every test is repeated (5 times by default). The report gives the mean, the standard deviation and the coefficient of variation, and flags any configuration whose run-to-run variation is over 5%, because a difference is only worth reporting when it is bigger than the noise.
 
@@ -31,6 +31,33 @@ analyze.py   reads every results/*.json, writes charts/ and REPORT.md
 pip install -r requirements.txt
 python bench.py --label my-laptop --repeats 5 --sustain 90
 python analyze.py
+```
+
+## Self-adjusting runs (agent.py)
+
+`agent.py` runs the benchmark with nobody watching, reads its own results and decides what to do next:
+
+| What it sees | What it does |
+|---|---|
+| a test varies more than 5% between repeats | re-runs with more repeats |
+| sustained throughput drops more than 10% | re-runs with a longer sustained window to confirm throttling |
+| more repeats did not shrink the noise | stops and marks that test unreliable on this machine (the noise comes from the machine, e.g. a shared cloud VM) |
+| BIOS, firmware, driver or memory modules changed since the last run | flags it, so a performance change is not blamed on the wrong cause |
+
+Every run records the BIOS/firmware version, driver versions (Windows display, network, storage and processor drivers; Linux network and storage drivers; macOS build) and the installed memory modules (slot, size, speed, part number), plus a fingerprint of all of it. A planner picks the next settings: `--planner rules` (default) or `--planner claude`, where Claude reads the round summaries and returns the next settings as structured JSON, clamped to safe limits before anything runs (needs an Anthropic API key; covered by offline tests). Every decision and its reason is saved to `results/<label>-agent-log.json`. The GitHub Actions workflow `agent.yml` runs the tests and the agent on Windows and Linux on every push.
+
+Unattended runs, Dec 2026:
+
+| Machine | What the agent did |
+|---|---|
+| MacBook Pro (i7-6820HQ) | 8-thread test varied 5.9% -> raised repeats 3 -> 8; sustained throughput then fell 80.6% -> doubled the window to 120 s and confirmed a 39.3% drop under sustained load; disk write stayed noisy (18.7% -> 11.8%) after 13 repeats -> marked unreliable |
+| Windows (GitHub runner, Hyper-V) | memory varied 8.6% -> 8 repeats brought it to 0.7%, results accepted (run 1); in run 2 disk write stayed noisy (10.8% -> 34%) -> marked unreliable |
+| Linux (GitHub runner, Hyper-V) | memory varied 14.4% -> 12.3% after 8 repeats -> marked unreliable on this VM instead of wasting a third round |
+
+```bash
+python agent.py --label my-laptop                     # rules planner
+python agent.py --label my-laptop --planner claude    # Claude picks the next settings
+python -m pytest -q tests                             # offline tests, no API calls
 ```
 
 ## Results across 4 configurations
@@ -90,4 +117,4 @@ The full generated report, with every configuration including the Windows power 
 
 ## Built with
 
-Python, psutil, pandas, matplotlib, PowerShell/WMI and GitHub Actions. Built with AI-assisted coding (Claude Code).
+Python, psutil, pandas, matplotlib, PowerShell/WMI, GitHub Actions and the Claude API (optional planner). Built with AI-assisted coding (Claude Code).

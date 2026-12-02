@@ -1,0 +1,107 @@
+{
+ "label": "Windows-agent",
+ "planner": "rules",
+ "finished": "2026-12-02T02:19:05+00:00",
+ "rounds": [
+  {
+   "round": 1,
+   "settings": {
+    "repeats": 3,
+    "sustain": 60
+   },
+   "summary": {
+    "repeats": 3,
+    "sustain_s": 60,
+    "cv_pct": {
+     "cpu_x1": 0.17,
+     "cpu_x2": 7.29,
+     "cpu_x4": 0.89,
+     "memory": 7.24,
+     "disk_write": 0.77
+    },
+    "worst_cv": 7.29,
+    "noisy_tests": [
+     "cpu_x2",
+     "memory"
+    ],
+    "sustained_drop_pct": -6.4,
+    "fingerprint": "1c869e28e798"
+   },
+   "decision": {
+    "stop": false,
+    "repeats": 8,
+    "sustain": 60,
+    "reason": "cpu_x2, memory varied more than 5.0% (worst 7.29%): more repeats",
+    "planner": "rules"
+   }
+  },
+  {
+   "round": 2,
+   "settings": {
+    "repeats": 8,
+    "sustain": 60
+   },
+   "summary": {
+    "repeats": 8,
+    "sustain_s": 60,
+    "cv_pct": {
+     "cpu_x1": 1.0,
+     "cpu_x2": 2.46,
+     "cpu_x4": 1.35,
+     "memory": 4.57,
+     "disk_write": 10.76
+    },
+    "worst_cv": 10.76,
+    "noisy_tests": [
+     "disk_write"
+    ],
+    "sustained_drop_pct": 1.3,
+    "fingerprint": "1c869e28e798"
+   },
+   "decision": {
+    "stop": false,
+    "repeats": 13,
+    "sustain": 60,
+    "reason": "disk_write varied more than 5.0% (worst 10.76%): more repeats",
+    "planner": "rules"
+   }
+  },
+  {
+   "round": 3,
+   "settings": {
+    "repeats": 13,
+    "sustain": 60
+   },
+   "summary": {
+    "repeats": 13,
+    "sustain_s": 60,
+    "cv_pct": {
+     "cpu_x1": 1.21,
+     "cpu_x2": 4.0,
+     "cpu_x4": 1.65,
+     "memory": 4.88,
+     "disk_write": 34.0
+    },
+    "worst_cv": 34.0,
+    "noisy_tests": [
+     "disk_write"
+    ],
+    "sustained_drop_pct": -0.4,
+    "fingerprint": "1c869e28e798"
+   },
+   "decision": {
+    "stop": true,
+    "unreliable": [
+     "disk_write"
+    ],
+    "reason": "disk_write still varies 34.0% after going from 8 to 13 repeats: the noise comes from this machine, not from too few samples; marked unreliable here",
+    "planner": "rules"
+   }
+  }
+ ],
+ "accepted": false,
+ "unreliable_tests": [
+  "disk_write"
+ ],
+ "final_fingerprint": "1c869e28e798"
+}

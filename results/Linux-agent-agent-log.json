@@ -1,0 +1,75 @@
+{
+ "label": "Linux-agent",
+ "planner": "rules",
+ "finished": "2026-12-02T02:15:17+00:00",
+ "rounds": [
+  {
+   "round": 1,
+   "settings": {
+    "repeats": 3,
+    "sustain": 60
+   },
+   "summary": {
+    "repeats": 3,
+    "sustain_s": 60,
+    "cv_pct": {
+     "cpu_x1": 1.62,
+     "cpu_x2": 0.73,
+     "cpu_x4": 2.76,
+     "memory": 6.46,
+     "disk_write": 3.94
+    },
+    "worst_cv": 6.46,
+    "noisy_tests": [
+     "memory"
+    ],
+    "sustained_drop_pct": -2.8,
+    "fingerprint": "771e34ea477d"
+   },
+   "decision": {
+    "stop": false,
+    "repeats": 8,
+    "sustain": 60,
+    "reason": "memory varied more than 5.0% (worst 6.46%): more repeats",
+    "planner": "rules"
+   }
+  },
+  {
+   "round": 2,
+   "settings": {
+    "repeats": 8,
+    "sustain": 60
+   },
+   "summary": {
+    "repeats": 8,
+    "sustain_s": 60,
+    "cv_pct": {
+     "cpu_x1": 1.66,
+     "cpu_x2": 1.18,
+     "cpu_x4": 0.56,
+     "memory": 13.75,
+     "disk_write": 2.97
+    },
+    "worst_cv": 13.75,
+    "noisy_tests": [
+     "memory"
+    ],
+    "sustained_drop_pct": -0.2,
+    "fingerprint": "771e34ea477d"
+   },
+   "decision": {
+    "stop": true,
+    "unreliable": [
+     "memory"
+    ],
+    "reason": "memory still varies 13.75% after going from 3 to 8 repeats: the noise comes from this machine, not from too few samples; marked unreliable here",
+    "planner": "rules"
+   }
+  }
+ ],
+ "accepted": false,
+ "unreliable_tests": [
+  "memory"
+ ],
+ "final_fingerprint": "771e34ea477d"
+}

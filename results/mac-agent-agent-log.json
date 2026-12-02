@@ -1,37 +1,37 @@
 {
  "label": "mac-agent",
  "planner": "rules",
- "finished": "2026-12-02T01:59:40+00:00",
+ "finished": "2026-12-02T02:21:12+00:00",
  "rounds": [
   {
    "round": 1,
    "settings": {
     "repeats": 3,
-    "sustain": 45
+    "sustain": 60
    },
    "summary": {
     "repeats": 3,
-    "sustain_s": 45,
+    "sustain_s": 60,
     "cv_pct": {
-     "cpu_x1": 15.51,
-     "cpu_x2": 0.85,
-     "cpu_x4": 5.1,
-     "cpu_x8": 1.24,
-     "memory": 2.47
+     "cpu_x1": 4.77,
+     "cpu_x2": 0.24,
+     "cpu_x4": 1.28,
+     "cpu_x8": 5.89,
+     "memory": 3.71,
+     "disk_write": 3.07
     },
-    "worst_cv": 15.51,
+    "worst_cv": 5.89,
     "noisy_tests": [
-     "cpu_x1",
-     "cpu_x4"
+     "cpu_x8"
     ],
-    "sustained_drop_pct": 6.9,
+    "sustained_drop_pct": 6.4,
     "fingerprint": "432195df7a0f"
    },
    "decision": {
     "stop": false,
     "repeats": 8,
-    "sustain": 45,
-    "reason": "cpu_x1, cpu_x4 varied more than 5.0% (worst 15.51%): more repeats",
+    "sustain": 60,
+    "reason": "cpu_x8 varied more than 5.0% (worst 5.89%): more repeats",
     "planner": "rules"
    }
   },
@@ -39,30 +39,74 @@
    "round": 2,
    "settings": {
     "repeats": 8,
-    "sustain": 45
+    "sustain": 60
    },
    "summary": {
     "repeats": 8,
-    "sustain_s": 45,
+    "sustain_s": 60,
     "cv_pct": {
-     "cpu_x1": 2.5,
-     "cpu_x2": 1.53,
-     "cpu_x4": 2.64,
-     "cpu_x8": 2.25,
-     "memory": 3.52
+     "cpu_x1": 1.76,
+     "cpu_x2": 1.73,
+     "cpu_x4": 1.13,
+     "cpu_x8": 1.44,
+     "memory": 18.65,
+     "disk_write": 7.33
     },
-    "worst_cv": 3.52,
-    "noisy_tests": [],
-    "sustained_drop_pct": -6.6,
+    "worst_cv": 18.65,
+    "noisy_tests": [
+     "disk_write",
+     "memory"
+    ],
+    "sustained_drop_pct": 80.6,
+    "fingerprint": "432195df7a0f"
+   },
+   "decision": {
+    "stop": false,
+    "repeats": 13,
+    "sustain": 120,
+    "reason": "disk_write, memory varied more than 5.0% (worst 18.65%): more repeats; sustained load dropped 80.6%: longer window to confirm throttling",
+    "planner": "rules"
+   }
+  },
+  {
+   "round": 3,
+   "settings": {
+    "repeats": 13,
+    "sustain": 120
+   },
+   "summary": {
+    "repeats": 13,
+    "sustain_s": 120,
+    "cv_pct": {
+     "cpu_x1": 43.51,
+     "cpu_x2": 4.82,
+     "cpu_x4": 5.13,
+     "cpu_x8": 4.35,
+     "memory": 4.84,
+     "disk_write": 11.82
+    },
+    "worst_cv": 43.51,
+    "noisy_tests": [
+     "cpu_x1",
+     "cpu_x4",
+     "disk_write"
+    ],
+    "sustained_drop_pct": 39.3,
     "fingerprint": "432195df7a0f"
    },
    "decision": {
     "stop": true,
-    "reason": "all tests within limits; results accepted",
+    "unreliable": [
+     "disk_write"
+    ],
+    "reason": "disk_write still varies 11.82% after going from 8 to 13 repeats: the noise comes from this machine, not from too few samples; marked unreliable here",
     "planner": "rules"
    }
   }
  ],
- "accepted": true,
+ "accepted": false,
+ "unreliable_tests": [
+  "disk_write"
+ ],
  "final_fingerprint": "432195df7a0f"
 }
