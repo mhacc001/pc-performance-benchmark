@@ -44,9 +44,8 @@ def summarize(record):
     res = record["results"]
     cvs = {f"cpu_x{k}": v["cv_pct"] for k, v in res["cpu_scaling"].items()}
     cvs["memory"] = res["memory_gb_s"]["cv_pct"]
-    for k in ("write", "read"):
-        if k in res["disk"]:
-            cvs[f"disk_{k}"] = res["disk"][k]["cv_pct"]
+    if "write_mb_s" in res["disk"]:          # read is served from cache, so only write is judged
+        cvs["disk_write"] = res["disk"]["write_mb_s"]["cv_pct"]
     return {
         "repeats": record["repeats"],
         "sustain_s": len(res["sustained"]["hashes_per_s"]) * res["sustained"]["window_s"],

@@ -1,0 +1,2158 @@
+{
+ "label": "mac-agent-2-r2",
+ "timestamp": "2026-12-02T02:11:34+00:00",
+ "duration_s": 124.0,
+ "repeats": 8,
+ "system": {
+  "os": "Darwin 21.6.0",
+  "machine": "x86_64",
+  "python": "3.13.12",
+  "cores_physical": 4,
+  "cores_logical": 8,
+  "ram_gb": 17.2,
+  "cpu_model": "Intel(R) Core(TM) i7-6820HQ CPU @ 2.70GHz",
+  "cpu_max_mhz": 2700,
+  "model": "MacBookPro13,3",
+  "firmware": "529.120.1.0.0",
+  "drivers": [
+   {
+    "class": "OS",
+    "device": "macOS",
+    "version": "12.7.6 21H1320",
+    "date": null
+   }
+  ],
+  "memory_modules": [
+   {
+    "slot": "BANK 0/DIMM0",
+    "size": "8 GB",
+    "mhz": "2133 MHz",
+    "part": "0x4D5435324C31473332443450472D30393320",
+    "maker": "0x802C"
+   },
+   {
+    "slot": "BANK 1/DIMM0",
+    "size": "8 GB",
+    "mhz": "2133 MHz",
+    "part": "0x4D5435324C31473332443450472D30393320",
+    "maker": "0x802C"
+   }
+  ],
+  "fingerprint": "432195df7a0f"
+ },
+ "results": {
+  "cpu_scaling": {
+   "1": {
+    "runs": [
+     795514.685,
+     797147.235,
+     757813.03,
+     814276.722,
+     797267.689,
+     806535.027,
+     774760.089,
+     789082.057
+    ],
+    "mean": 791549.567,
+    "stdev": 17916.352,
+    "cv_pct": 2.26,
+    "speedup": 1.0,
+    "efficiency_pct": 100.0
+   },
+   "2": {
+    "runs": [
+     1612677.776,
+     1635109.506,
+     1584498.501,
+     1652665.131,
+     1589445.266,
+     1587652.827,
+     1499106.3,
+     1636305.627
+    ],
+    "mean": 1599682.617,
+    "stdev": 48059.49,
+    "cv_pct": 3.0,
+    "speedup": 2.02,
+    "efficiency_pct": 101.0
+   },
+   "4": {
+    "runs": [
+     2370507.948,
+     2344471.981,
+     2393677.338,
+     2374238.673,
+     2314148.419,
+     2344316.061,
+     2357210.058,
+     2323576.867
+    ],
+    "mean": 2352768.418,
+    "stdev": 26599.825,
+    "cv_pct": 1.13,
+    "speedup": 2.97,
+    "efficiency_pct": 74.3
+   },
+   "8": {
+    "runs": [
+     2619394.181,
+     2704966.273,
+     2822999.746,
+     2713401.742,
+     2390020.89,
+     2710004.131,
+     2691558.921,
+     2744165.332
+    ],
+    "mean": 2674563.902,
+    "stdev": 128097.901,
+    "cv_pct": 4.79,
+    "speedup": 3.38,
+    "efficiency_pct": 42.2
+   }
+  },
+  "memory_gb_s": {
+   "runs": [
+    2.925,
+    3.034,
+    3.139,
+    3.161,
+    3.149,
+    3.185,
+    3.196,
+    3.139
+   ],
+   "mean": 3.116,
+   "stdev": 0.091,
+   "cv_pct": 2.93
+  },
+  "disk": {
+   "write_mb_s": {
+    "runs": [
+     1395.124,
+     1523.487,
+     1641.709,
+     1539.584,
+     1526.297,
+     1608.719,
+     1412.718,
+     1158.085
+    ],
+    "mean": 1475.715,
+    "stdev": 153.77,
+    "cv_pct": 10.42
+   },
+   "read_mb_s_cached": {
+    "runs": [
+     6171.877,
+     6245.101,
+     6182.118,
+     6011.871,
+     6138.143,
+     5942.767,
+     5439.579,
+     5383.626
+    ],
+    "mean": 5939.385,
+    "stdev": 340.143,
+    "cv_pct": 5.73
+   }
+  },
+  "sustained": {
+   "window_s": 5,
+   "hashes_per_s": [
+    2632000,
+    2756000,
+    2560000,
+    2496000,
+    2712000,
+    2580000,
+    2676000,
+    2556000,
+    2624000,
+    2560000,
+    2676000,
+    2680000
+   ],
+   "drop_pct": 0.6
+  }
+ },
+ "telemetry": [
+  {
+   "t": 1796177370.767626,
+   "test": "idle",
+   "cpu_pct": 0.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177371.2702699,
+   "test": "cpu_1",
+   "cpu_pct": 31.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177371.773397,
+   "test": "cpu_1",
+   "cpu_pct": 31.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177372.278251,
+   "test": "cpu_1",
+   "cpu_pct": 30.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177372.7827158,
+   "test": "cpu_1",
+   "cpu_pct": 31.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177373.2871969,
+   "test": "cpu_1",
+   "cpu_pct": 31.6,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177373.789692,
+   "test": "cpu_1",
+   "cpu_pct": 30.4,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177374.293002,
+   "test": "cpu_1",
+   "cpu_pct": 35.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177374.795008,
+   "test": "cpu_1",
+   "cpu_pct": 31.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177375.300122,
+   "test": "cpu_1",
+   "cpu_pct": 29.4,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177375.805106,
+   "test": "cpu_1",
+   "cpu_pct": 29.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177376.307889,
+   "test": "cpu_1",
+   "cpu_pct": 30.9,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177376.811167,
+   "test": "cpu_1",
+   "cpu_pct": 30.1,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177377.3161469,
+   "test": "cpu_1",
+   "cpu_pct": 34.4,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177377.8165991,
+   "test": "cpu_1",
+   "cpu_pct": 31.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177378.318592,
+   "test": "cpu_1",
+   "cpu_pct": 31.4,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177378.8237288,
+   "test": "cpu_1",
+   "cpu_pct": 30.7,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177379.325585,
+   "test": "cpu_1",
+   "cpu_pct": 32.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.4,
+   "temp_c": null
+  },
+  {
+   "t": 1796177379.83065,
+   "test": "cpu_1",
+   "cpu_pct": 31.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177380.334147,
+   "test": "cpu_1",
+   "cpu_pct": 32.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.4,
+   "temp_c": null
+  },
+  {
+   "t": 1796177380.8368,
+   "test": "cpu_1",
+   "cpu_pct": 30.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.4,
+   "temp_c": null
+  },
+  {
+   "t": 1796177381.337827,
+   "test": "cpu_2",
+   "cpu_pct": 38.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177381.841234,
+   "test": "cpu_2",
+   "cpu_pct": 44.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177382.3414779,
+   "test": "cpu_2",
+   "cpu_pct": 44.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177382.841952,
+   "test": "cpu_2",
+   "cpu_pct": 44.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177383.343078,
+   "test": "cpu_2",
+   "cpu_pct": 43.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177383.845483,
+   "test": "cpu_2",
+   "cpu_pct": 42.1,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177384.350386,
+   "test": "cpu_2",
+   "cpu_pct": 45.7,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177384.851253,
+   "test": "cpu_2",
+   "cpu_pct": 44.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177385.355424,
+   "test": "cpu_2",
+   "cpu_pct": 42.1,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177385.859616,
+   "test": "cpu_2",
+   "cpu_pct": 41.6,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177386.363463,
+   "test": "cpu_2",
+   "cpu_pct": 43.4,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177386.866386,
+   "test": "cpu_2",
+   "cpu_pct": 43.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177387.36859,
+   "test": "cpu_2",
+   "cpu_pct": 47.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177387.869056,
+   "test": "cpu_2",
+   "cpu_pct": 49.1,
+   "freq_mhz": 2700,
+   "mem_pct": 62.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177388.3715708,
+   "test": "cpu_2",
+   "cpu_pct": 43.6,
+   "freq_mhz": 2700,
+   "mem_pct": 62.4,
+   "temp_c": null
+  },
+  {
+   "t": 1796177388.884369,
+   "test": "cpu_2",
+   "cpu_pct": 43.6,
+   "freq_mhz": 2700,
+   "mem_pct": 62.4,
+   "temp_c": null
+  },
+  {
+   "t": 1796177389.389153,
+   "test": "cpu_2",
+   "cpu_pct": 44.9,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177389.889668,
+   "test": "cpu_2",
+   "cpu_pct": 43.6,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177390.391816,
+   "test": "cpu_2",
+   "cpu_pct": 42.7,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177390.893179,
+   "test": "cpu_2",
+   "cpu_pct": 41.9,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177391.394795,
+   "test": "cpu_4",
+   "cpu_pct": 54.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177391.898695,
+   "test": "cpu_4",
+   "cpu_pct": 68.6,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177392.4036689,
+   "test": "cpu_4",
+   "cpu_pct": 70.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177392.908729,
+   "test": "cpu_4",
+   "cpu_pct": 66.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177393.412386,
+   "test": "cpu_4",
+   "cpu_pct": 63.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177393.917502,
+   "test": "cpu_4",
+   "cpu_pct": 66.9,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177394.41995,
+   "test": "cpu_4",
+   "cpu_pct": 69.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177394.920349,
+   "test": "cpu_4",
+   "cpu_pct": 65.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177395.422428,
+   "test": "cpu_4",
+   "cpu_pct": 66.6,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177395.923479,
+   "test": "cpu_4",
+   "cpu_pct": 69.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177396.423906,
+   "test": "cpu_4",
+   "cpu_pct": 65.1,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177396.9290838,
+   "test": "cpu_4",
+   "cpu_pct": 70.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177397.43236,
+   "test": "cpu_4",
+   "cpu_pct": 66.9,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177397.934289,
+   "test": "cpu_4",
+   "cpu_pct": 66.7,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177398.434688,
+   "test": "cpu_4",
+   "cpu_pct": 63.9,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177398.939201,
+   "test": "cpu_4",
+   "cpu_pct": 68.1,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177399.4431958,
+   "test": "cpu_4",
+   "cpu_pct": 68.9,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177399.950151,
+   "test": "cpu_4",
+   "cpu_pct": 63.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177400.453135,
+   "test": "cpu_4",
+   "cpu_pct": 68.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177400.953782,
+   "test": "cpu_4",
+   "cpu_pct": 68.7,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177401.454268,
+   "test": "cpu_4",
+   "cpu_pct": 69.4,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177401.956697,
+   "test": "cpu_4",
+   "cpu_pct": 64.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177402.460714,
+   "test": "cpu_4",
+   "cpu_pct": 67.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177402.962206,
+   "test": "cpu_4",
+   "cpu_pct": 67.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177403.466452,
+   "test": "cpu_4",
+   "cpu_pct": 62.6,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177403.967274,
+   "test": "cpu_4",
+   "cpu_pct": 66.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177404.4676101,
+   "test": "cpu_4",
+   "cpu_pct": 69.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177404.972746,
+   "test": "cpu_8",
+   "cpu_pct": 70.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.4,
+   "temp_c": null
+  },
+  {
+   "t": 1796177405.473687,
+   "test": "cpu_8",
+   "cpu_pct": 97.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177405.976484,
+   "test": "cpu_8",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177406.478997,
+   "test": "cpu_8",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177406.982733,
+   "test": "cpu_8",
+   "cpu_pct": 97.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177407.484958,
+   "test": "cpu_8",
+   "cpu_pct": 82.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177407.9887528,
+   "test": "cpu_8",
+   "cpu_pct": 93.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177408.492123,
+   "test": "cpu_8",
+   "cpu_pct": 96.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177408.994427,
+   "test": "cpu_8",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177409.4949608,
+   "test": "cpu_8",
+   "cpu_pct": 96.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177409.9960341,
+   "test": "cpu_8",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177410.496972,
+   "test": "cpu_8",
+   "cpu_pct": 98.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177410.999938,
+   "test": "cpu_8",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177411.5011892,
+   "test": "cpu_8",
+   "cpu_pct": 93.9,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177412.001722,
+   "test": "cpu_8",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177412.505311,
+   "test": "cpu_8",
+   "cpu_pct": 98.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177413.010394,
+   "test": "cpu_8",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177413.511164,
+   "test": "cpu_8",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177414.012351,
+   "test": "cpu_8",
+   "cpu_pct": 95.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177414.513918,
+   "test": "cpu_8",
+   "cpu_pct": 94.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177415.016692,
+   "test": "cpu_8",
+   "cpu_pct": 97.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177415.517267,
+   "test": "cpu_8",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177416.022484,
+   "test": "cpu_8",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177416.522924,
+   "test": "cpu_8",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177417.029828,
+   "test": "cpu_8",
+   "cpu_pct": 89.1,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177417.530067,
+   "test": "cpu_8",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177418.0334,
+   "test": "cpu_8",
+   "cpu_pct": 82.7,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177418.534007,
+   "test": "cpu_8",
+   "cpu_pct": 89.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177419.036932,
+   "test": "cpu_8",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.8,
+   "temp_c": null
+  },
+  {
+   "t": 1796177419.537524,
+   "test": "cpu_8",
+   "cpu_pct": 96.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.8,
+   "temp_c": null
+  },
+  {
+   "t": 1796177420.038916,
+   "test": "cpu_8",
+   "cpu_pct": 94.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.8,
+   "temp_c": null
+  },
+  {
+   "t": 1796177420.539477,
+   "test": "cpu_8",
+   "cpu_pct": 90.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177421.043235,
+   "test": "cpu_8",
+   "cpu_pct": 97.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177421.5484228,
+   "test": "cpu_8",
+   "cpu_pct": 96.6,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177422.0490072,
+   "test": "cpu_8",
+   "cpu_pct": 97.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177422.550421,
+   "test": "cpu_8",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177423.052459,
+   "test": "cpu_8",
+   "cpu_pct": 97.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177423.554133,
+   "test": "cpu_8",
+   "cpu_pct": 94.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177424.054653,
+   "test": "cpu_8",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177424.555716,
+   "test": "cpu_8",
+   "cpu_pct": 94.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177425.060899,
+   "test": "cpu_8",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.8,
+   "temp_c": null
+  },
+  {
+   "t": 1796177425.566135,
+   "test": "cpu_8",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177426.0704372,
+   "test": "cpu_8",
+   "cpu_pct": 98.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177426.570861,
+   "test": "cpu_8",
+   "cpu_pct": 91.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.8,
+   "temp_c": null
+  },
+  {
+   "t": 1796177427.0718,
+   "test": "cpu_8",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177427.573919,
+   "test": "cpu_8",
+   "cpu_pct": 97.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177428.074763,
+   "test": "cpu_8",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.8,
+   "temp_c": null
+  },
+  {
+   "t": 1796177428.576957,
+   "test": "cpu_8",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177429.081814,
+   "test": "cpu_8",
+   "cpu_pct": 96.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177429.757666,
+   "test": "memory",
+   "cpu_pct": 44.8,
+   "freq_mhz": 2700,
+   "mem_pct": 64.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177430.32777,
+   "test": "memory",
+   "cpu_pct": 32.1,
+   "freq_mhz": 2700,
+   "mem_pct": 64.4,
+   "temp_c": null
+  },
+  {
+   "t": 1796177430.893108,
+   "test": "memory",
+   "cpu_pct": 30.5,
+   "freq_mhz": 2700,
+   "mem_pct": 64.2,
+   "temp_c": null
+  },
+  {
+   "t": 1796177431.3962,
+   "test": "disk",
+   "cpu_pct": 45.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177431.899321,
+   "test": "disk",
+   "cpu_pct": 41.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177432.401831,
+   "test": "disk",
+   "cpu_pct": 44.1,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177432.905039,
+   "test": "disk",
+   "cpu_pct": 43.1,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177433.408721,
+   "test": "disk",
+   "cpu_pct": 48.4,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177433.9101892,
+   "test": "disk",
+   "cpu_pct": 48.4,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177434.4115999,
+   "test": "disk",
+   "cpu_pct": 47.4,
+   "freq_mhz": 2700,
+   "mem_pct": 62.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177434.913397,
+   "test": "sustained",
+   "cpu_pct": 81.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177435.416974,
+   "test": "sustained",
+   "cpu_pct": 100.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.8,
+   "temp_c": null
+  },
+  {
+   "t": 1796177435.917231,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177436.4179652,
+   "test": "sustained",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.8,
+   "temp_c": null
+  },
+  {
+   "t": 1796177436.92149,
+   "test": "sustained",
+   "cpu_pct": 97.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177437.42556,
+   "test": "sustained",
+   "cpu_pct": 97.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177437.925741,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177438.4301991,
+   "test": "sustained",
+   "cpu_pct": 97.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.8,
+   "temp_c": null
+  },
+  {
+   "t": 1796177438.9335968,
+   "test": "sustained",
+   "cpu_pct": 96.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.8,
+   "temp_c": null
+  },
+  {
+   "t": 1796177439.4358988,
+   "test": "sustained",
+   "cpu_pct": 95.6,
+   "freq_mhz": 2700,
+   "mem_pct": 62.8,
+   "temp_c": null
+  },
+  {
+   "t": 1796177439.9377139,
+   "test": "sustained",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177440.437967,
+   "test": "sustained",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177440.940604,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177441.444808,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177441.94911,
+   "test": "sustained",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177442.452109,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177442.954918,
+   "test": "sustained",
+   "cpu_pct": 98.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177443.458316,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177443.958682,
+   "test": "sustained",
+   "cpu_pct": 97.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177444.459121,
+   "test": "sustained",
+   "cpu_pct": 95.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177444.961104,
+   "test": "sustained",
+   "cpu_pct": 97.2,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177445.4619699,
+   "test": "sustained",
+   "cpu_pct": 97.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177445.963122,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177446.467155,
+   "test": "sustained",
+   "cpu_pct": 94.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177446.967726,
+   "test": "sustained",
+   "cpu_pct": 96.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.3,
+   "temp_c": null
+  },
+  {
+   "t": 1796177447.47022,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.4,
+   "temp_c": null
+  },
+  {
+   "t": 1796177447.97503,
+   "test": "sustained",
+   "cpu_pct": 94.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177448.480114,
+   "test": "sustained",
+   "cpu_pct": 97.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177448.9837282,
+   "test": "sustained",
+   "cpu_pct": 96.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177449.485842,
+   "test": "sustained",
+   "cpu_pct": 95.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177449.986031,
+   "test": "sustained",
+   "cpu_pct": 97.2,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177450.487967,
+   "test": "sustained",
+   "cpu_pct": 97.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177450.988126,
+   "test": "sustained",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.4,
+   "temp_c": null
+  },
+  {
+   "t": 1796177451.492512,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.4,
+   "temp_c": null
+  },
+  {
+   "t": 1796177451.994405,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.4,
+   "temp_c": null
+  },
+  {
+   "t": 1796177452.49634,
+   "test": "sustained",
+   "cpu_pct": 96.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.4,
+   "temp_c": null
+  },
+  {
+   "t": 1796177453.000585,
+   "test": "sustained",
+   "cpu_pct": 84.6,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177453.5027342,
+   "test": "sustained",
+   "cpu_pct": 91.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177454.003126,
+   "test": "sustained",
+   "cpu_pct": 92.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177454.506418,
+   "test": "sustained",
+   "cpu_pct": 95.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177455.0074592,
+   "test": "sustained",
+   "cpu_pct": 96.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177455.510251,
+   "test": "sustained",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177456.014817,
+   "test": "sustained",
+   "cpu_pct": 97.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177456.51741,
+   "test": "sustained",
+   "cpu_pct": 98.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177457.01866,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177457.523776,
+   "test": "sustained",
+   "cpu_pct": 98.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177458.0262752,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.7,
+   "temp_c": null
+  },
+  {
+   "t": 1796177458.529372,
+   "test": "sustained",
+   "cpu_pct": 97.2,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177459.033984,
+   "test": "sustained",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177459.534506,
+   "test": "sustained",
+   "cpu_pct": 95.2,
+   "freq_mhz": 2700,
+   "mem_pct": 63.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177460.036149,
+   "test": "sustained",
+   "cpu_pct": 96.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177460.537169,
+   "test": "sustained",
+   "cpu_pct": 96.2,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177461.038552,
+   "test": "sustained",
+   "cpu_pct": 96.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177461.540118,
+   "test": "sustained",
+   "cpu_pct": 96.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177462.040713,
+   "test": "sustained",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177462.544062,
+   "test": "sustained",
+   "cpu_pct": 96.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177463.0488021,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177463.550739,
+   "test": "sustained",
+   "cpu_pct": 96.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177464.052762,
+   "test": "sustained",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177464.554796,
+   "test": "sustained",
+   "cpu_pct": 96.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177465.0600162,
+   "test": "sustained",
+   "cpu_pct": 97.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177465.5613801,
+   "test": "sustained",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177466.0637069,
+   "test": "sustained",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177466.567461,
+   "test": "sustained",
+   "cpu_pct": 98.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.6,
+   "temp_c": null
+  },
+  {
+   "t": 1796177467.067782,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.4,
+   "temp_c": null
+  },
+  {
+   "t": 1796177467.571512,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177468.076237,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.5,
+   "temp_c": null
+  },
+  {
+   "t": 1796177468.577824,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177469.079325,
+   "test": "sustained",
+   "cpu_pct": 97.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177469.581673,
+   "test": "sustained",
+   "cpu_pct": 96.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177470.0839229,
+   "test": "sustained",
+   "cpu_pct": 80.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177470.5869498,
+   "test": "sustained",
+   "cpu_pct": 93.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177471.0910048,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177471.591325,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177472.096489,
+   "test": "sustained",
+   "cpu_pct": 98.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177472.599145,
+   "test": "sustained",
+   "cpu_pct": 98.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177473.1030378,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177473.604222,
+   "test": "sustained",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177474.105431,
+   "test": "sustained",
+   "cpu_pct": 96.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177474.6065001,
+   "test": "sustained",
+   "cpu_pct": 96.2,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177475.1068642,
+   "test": "sustained",
+   "cpu_pct": 97.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177475.608008,
+   "test": "sustained",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177476.110566,
+   "test": "sustained",
+   "cpu_pct": 98.7,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177476.6109,
+   "test": "sustained",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177477.1116958,
+   "test": "sustained",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177477.6155798,
+   "test": "sustained",
+   "cpu_pct": 97.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177478.117567,
+   "test": "sustained",
+   "cpu_pct": 94.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177478.6178062,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177479.122174,
+   "test": "sustained",
+   "cpu_pct": 97.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177479.6247199,
+   "test": "sustained",
+   "cpu_pct": 96.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177480.125129,
+   "test": "sustained",
+   "cpu_pct": 97.2,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177480.62623,
+   "test": "sustained",
+   "cpu_pct": 97.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177481.130762,
+   "test": "sustained",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177481.631684,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177482.132567,
+   "test": "sustained",
+   "cpu_pct": 97.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177482.6341162,
+   "test": "sustained",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177483.1380181,
+   "test": "sustained",
+   "cpu_pct": 97.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177483.638426,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177484.1389198,
+   "test": "sustained",
+   "cpu_pct": 97.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.1,
+   "temp_c": null
+  },
+  {
+   "t": 1796177484.640272,
+   "test": "sustained",
+   "cpu_pct": 96.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177485.14526,
+   "test": "sustained",
+   "cpu_pct": 97.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177485.646595,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177486.151066,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177486.651312,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177487.151627,
+   "test": "sustained",
+   "cpu_pct": 98.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177487.653485,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177488.1578188,
+   "test": "sustained",
+   "cpu_pct": 98.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177488.661744,
+   "test": "sustained",
+   "cpu_pct": 97.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177489.163956,
+   "test": "sustained",
+   "cpu_pct": 96.5,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177489.667556,
+   "test": "sustained",
+   "cpu_pct": 96.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177490.168475,
+   "test": "sustained",
+   "cpu_pct": 97.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177490.669216,
+   "test": "sustained",
+   "cpu_pct": 98.0,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177491.171034,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177491.6740649,
+   "test": "sustained",
+   "cpu_pct": 98.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177492.174769,
+   "test": "sustained",
+   "cpu_pct": 98.2,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177492.67996,
+   "test": "sustained",
+   "cpu_pct": 98.5,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177493.180602,
+   "test": "sustained",
+   "cpu_pct": 97.8,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177493.684408,
+   "test": "sustained",
+   "cpu_pct": 98.8,
+   "freq_mhz": 2700,
+   "mem_pct": 63.0,
+   "temp_c": null
+  },
+  {
+   "t": 1796177494.185525,
+   "test": "sustained",
+   "cpu_pct": 96.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  },
+  {
+   "t": 1796177494.68909,
+   "test": "sustained",
+   "cpu_pct": 96.3,
+   "freq_mhz": 2700,
+   "mem_pct": 62.9,
+   "temp_c": null
+  }
+ ]
+}
