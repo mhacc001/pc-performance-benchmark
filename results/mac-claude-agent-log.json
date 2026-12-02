@@ -1,0 +1,78 @@
+{
+ "label": "mac-claude",
+ "planner": "claude-code",
+ "finished": "2026-12-02T02:37:29+00:00",
+ "rounds": [
+  {
+   "round": 1,
+   "settings": {
+    "repeats": 3,
+    "sustain": 45
+   },
+   "summary": {
+    "repeats": 3,
+    "sustain_s": 45,
+    "cv_pct": {
+     "cpu_x1": 2.15,
+     "cpu_x2": 0.64,
+     "cpu_x4": 3.22,
+     "cpu_x8": 5.7,
+     "memory": 1.35,
+     "disk_write": 1.82
+    },
+    "worst_cv": 5.7,
+    "noisy_tests": [
+     "cpu_x8"
+    ],
+    "sustained_drop_pct": 7.7,
+    "fingerprint": "432195df7a0f"
+   },
+   "decision": {
+    "stop": false,
+    "repeats": 7,
+    "sustain": 45,
+    "reason": "Only cpu_x8 is noisy (CV 5.7%, just over the 5% limit), so one more round with 7 repeats should settle it, while the 7.7% sustained drop is under the 10% throttling threshold and doesn't need a longer window.",
+    "planner": "claude-code (claude-haiku-5-5, claude-opus-5-5)"
+   }
+  },
+  {
+   "round": 2,
+   "settings": {
+    "repeats": 7,
+    "sustain": 45
+   },
+   "summary": {
+    "repeats": 7,
+    "sustain_s": 45,
+    "cv_pct": {
+     "cpu_x1": 4.75,
+     "cpu_x2": 7.52,
+     "cpu_x4": 22.2,
+     "cpu_x8": 52.89,
+     "memory": 6.53,
+     "disk_write": 7.79
+    },
+    "worst_cv": 52.89,
+    "noisy_tests": [
+     "cpu_x2",
+     "cpu_x4",
+     "cpu_x8",
+     "disk_write",
+     "memory"
+    ],
+    "sustained_drop_pct": -31.8,
+    "fingerprint": "432195df7a0f"
+   },
+   "decision": {
+    "stop": true,
+    "repeats": 7,
+    "sustain": 45,
+    "reason": "With the hardware fingerprint unchanged (432195df7a0f), raising repeats from 3 to 7 made noise far worse (worst CV 5.7% to 52.9%, with five noisy tests and a -31.8% sustained 'drop' meaning it sped up), which points to background interference rather than too few samples, so another run would not help until the machine is idle.",
+    "planner": "claude-code (claude-haiku-5-5, claude-opus-5-5)"
+   }
+  }
+ ],
+ "accepted": false,
+ "unreliable_tests": [],
+ "final_fingerprint": "432195df7a0f"
+}

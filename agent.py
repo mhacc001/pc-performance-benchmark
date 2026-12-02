@@ -15,8 +15,11 @@ numbers can be trusted or need another run with different settings:
 Two planners pick the next settings:
   --planner rules   fixed rules above (default, no network, no API key)
   --planner claude  Claude reads the results and proposes the next settings
-                    (needs ANTHROPIC_API_KEY or `ant auth login`); its answer is
-                    checked and clamped to safe limits before anything runs
+                    through the Anthropic API (needs ANTHROPIC_API_KEY)
+  --planner claude-code
+                    same, but through the local Claude Code CLI (`claude -p`)
+                    with a JSON schema - no API key, uses the Claude Code login
+  Claude's answer is always checked and clamped to safe limits before anything runs
 
 Every round, the settings, the results summary and the reason for the next
 decision are written to results/<label>-agent-log.json.
@@ -154,6 +157,37 @@ def plan_claude(history):
     return plan
 
 
+def plan_claude_code(history):
+    """Same planner through the Claude Code CLI in headless mode (no API key)."""
+    import shutil
+
+    exe = shutil.which("claude")
+    if not exe:
+        print("  claude-code planner: `claude` CLI not found, falling back to the rules planner")
+        return {**plan_rules(history), "planner": "rules (fallback)"}
+    rounds = [{"round": h["round"], "settings": h["settings"], "summary": h["summary"]} for h in history]
+    prompt = SYSTEM + "\n\nRounds so far:\n" + json.dumps(rounds, indent=1)
+    cmd = [exe, "-p", prompt, "--output-format", "json", "--json-schema", json.dumps(PLAN_SCHEMA),
+           "--disallowedTools", "Bash,Edit,Write,Read,NotebookEdit,WebFetch,WebSearch,Glob,Grep"]
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+        data = json.loads(out.stdout)
+        plan = data["structured_output"]
+        if data.get("is_error") or not isinstance(plan, dict):
+            raise ValueError("no structured output")
+    except (subprocess.TimeoutExpired, ValueError, KeyError, TypeError) as e:
+        print(f"  claude-code planner failed ({e}), falling back to the rules planner")
+        return {**plan_rules(history), "planner": "rules (fallback)"}
+    asked = {"repeats": plan["repeats"], "sustain": plan["sustain"]}
+    plan["repeats"] = clamp("repeats", plan["repeats"])
+    plan["sustain"] = clamp("sustain", plan["sustain"])
+    if asked != {"repeats": plan["repeats"], "sustain": plan["sustain"]}:
+        plan["clamped_from"] = asked
+    models = ", ".join(data.get("modelUsage", {}).keys()) or "claude"
+    plan["planner"] = f"claude-code ({models})"
+    return plan
+
+
 # ---------------------------------------------------------------- loop
 def previous_fingerprint(out, label):
     """Fingerprint from the last finished agent run with this label, if any."""
@@ -176,7 +210,7 @@ def run_bench(label, settings, out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--label", required=True)
-    ap.add_argument("--planner", choices=["rules", "claude"], default="rules")
+    ap.add_argument("--planner", choices=["rules", "claude", "claude-code"], default="rules")
     ap.add_argument("--max-rounds", type=int, default=3)
     ap.add_argument("--repeats", type=int, default=5)
     ap.add_argument("--sustain", type=int, default=60)
@@ -197,7 +231,14 @@ def main():
                    "BIOS, firmware, driver or memory modules differ")
             print("  ! " + msg)
             history[-1]["machine_changed"] = msg
-        plan = plan_claude(history) if a.planner == "claude" else {**plan_rules(history), "planner": "rules"}
+        if a.planner == "claude":
+            plan = plan_claude(history)
+        elif a.planner == "claude-code":
+            plan = plan_claude_code(history)
+        else:
+            plan = {**plan_rules(history), "planner": "rules"}
+        if plan.get("clamped_from"):
+            print(f"  (Claude asked for {plan['clamped_from']}, clamped to repeats={plan['repeats']} sustain={plan['sustain']})")
         history[-1]["decision"] = plan
         print(f"  [{plan['planner']}] {'STOP' if plan['stop'] else 'RE-RUN'}: {plan['reason']}")
         if plan["stop"]:
@@ -206,14 +247,18 @@ def main():
 
     log = {"label": a.label, "planner": a.planner,
            "finished": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-           "rounds": history, "accepted": bool(plan and plan["stop"] and not plan.get("unreliable")),
+           # accepted only if the planner stopped AND the last round was actually clean
+           "rounds": history, "accepted": bool(plan and plan["stop"] and not plan.get("unreliable")
+                                               and not history[-1]["summary"]["noisy_tests"]),
            "unreliable_tests": (plan or {}).get("unreliable", []),
            "final_fingerprint": history[-1]["summary"]["fingerprint"]}
     path = os.path.join(a.out, f"{a.label}-agent-log.json")
     with open(path, "w") as f:
         json.dump(log, f, indent=1)
+    noisy = history[-1]["summary"]["noisy_tests"]
     status = ("results accepted" if log["accepted"] else
               f"unreliable on this machine: {', '.join(log['unreliable_tests'])}" if log["unreliable_tests"]
+              else f"stopped, still noisy: {', '.join(noisy)}" if plan and plan["stop"]
               else "stopped at max rounds")
     print(f"\nsaved {path}: {len(history)} round(s), {status}")
 

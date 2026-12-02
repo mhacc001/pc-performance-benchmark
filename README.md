@@ -44,7 +44,7 @@ python analyze.py
 | more repeats did not shrink the noise | stops and marks that test unreliable on this machine (the noise comes from the machine, e.g. a shared cloud VM) |
 | BIOS, firmware, driver or memory modules changed since the last run | flags it, so a performance change is not blamed on the wrong cause |
 
-Every run records the BIOS/firmware version, driver versions (Windows display, network, storage and processor drivers; Linux network and storage drivers; macOS build) and the installed memory modules (slot, size, speed, part number), plus a fingerprint of all of it. A planner picks the next settings: `--planner rules` (default) or `--planner claude`, where Claude reads the round summaries and returns the next settings as structured JSON, clamped to safe limits before anything runs (needs an Anthropic API key; covered by offline tests). Every decision and its reason is saved to `results/<label>-agent-log.json`. The GitHub Actions workflow `agent.yml` runs the tests and the agent on Windows and Linux on every push.
+Every run records the BIOS/firmware version, driver versions (Windows display, network, storage and processor drivers; Linux network and storage drivers; macOS build) and the installed memory modules (slot, size, speed, part number), plus a fingerprint of all of it. A planner picks the next settings: `--planner rules` (default), `--planner claude` (Anthropic API, needs an API key) or `--planner claude-code` (runs Claude through the local Claude Code CLI with a JSON schema, no API key). Claude reads the round summaries and returns the next settings as structured JSON; the agent clamps them to safe limits before anything runs (in a live run Claude asked for a 2 s sustained window, which was clamped to 30 s). Every decision and its reason is saved to `results/<label>-agent-log.json`. The GitHub Actions workflow `agent.yml` runs the tests and the agent on Windows and Linux on every push.
 
 Unattended runs, Dec 2026:
 
@@ -53,10 +53,12 @@ Unattended runs, Dec 2026:
 | MacBook Pro (i7-6820HQ) | 8-thread test varied 5.9% -> raised repeats 3 -> 8; sustained throughput then fell 80.6% -> doubled the window to 120 s and confirmed a 39.3% drop under sustained load; disk write stayed noisy (18.7% -> 11.8%) after 13 repeats -> marked unreliable |
 | Windows (GitHub runner, Hyper-V) | memory varied 8.6% -> 8 repeats brought it to 0.7%, results accepted (run 1); in run 2 disk write stayed noisy (10.8% -> 34%) -> marked unreliable |
 | Linux (GitHub runner, Hyper-V) | memory varied 14.4% -> 12.3% after 8 repeats -> marked unreliable on this VM instead of wasting a third round |
+| MacBook Pro, **Claude planner** (`claude-code`) | round 1: Claude saw only the 8-thread test was noisy (5.7%) and asked for 7 repeats, and judged the 7.7% sustained drop below the throttling threshold; round 2: noise jumped to 52.9% with the hardware fingerprint unchanged, so Claude concluded it was background interference and stopped instead of re-running |
 
 ```bash
 python agent.py --label my-laptop                     # rules planner
-python agent.py --label my-laptop --planner claude    # Claude picks the next settings
+python agent.py --label my-laptop --planner claude-code   # Claude picks the next settings (Claude Code login)
+python agent.py --label my-laptop --planner claude        # same via the API (ANTHROPIC_API_KEY)
 python -m pytest -q tests                             # offline tests, no API calls
 ```
 

@@ -77,3 +77,13 @@ def test_keeps_going_when_repeats_help():
     r2 = round_(cv=6.0, repeats=8)   # still noisy but clearly improving
     p = agent.plan_rules([r1, r2])
     assert not p["stop"] and p["repeats"] == 13
+
+
+def test_claude_code_plan_is_clamped(monkeypatch):
+    out = {"is_error": False, "modelUsage": {"claude-opus-5-5": {}},
+           "structured_output": {"stop": False, "repeats": 10, "sustain": 2, "reason": "re-run"}}
+    monkeypatch.setattr("shutil.which", lambda name: "/usr/bin/claude")
+    monkeypatch.setattr(agent.subprocess, "run",
+                        lambda *a, **k: SimpleNamespace(stdout=json.dumps(out), returncode=0))
+    p = agent.plan_claude_code([round_(cv=13.9, repeats=3)])
+    assert p["repeats"] == 10 and p["sustain"] == 30 and p["clamped_from"]["sustain"] == 2
