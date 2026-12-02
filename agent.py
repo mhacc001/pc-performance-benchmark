@@ -6,6 +6,8 @@ numbers can be trusted or need another run with different settings:
   * a test is noisy (run-to-run variation > 5%)  -> re-run with more repeats
   * the sustained test shows a big drop (> 10%)  -> re-run with a longer
     sustained window to confirm it is real throttling, not a blip
+  * more repeats did not shrink the noise   -> stop and mark the test
+    unreliable on this machine (the noise is the machine, e.g. a shared VM)
   * the machine changed since the last run with the same label (BIOS,
     firmware, driver or memory-module fingerprint differs) -> flag it, so a
     performance change is not blamed on the wrong cause
@@ -65,6 +67,20 @@ def clamp(name, value):
 def plan_rules(history):
     s, prev = history[-1]["summary"], history[-1]["settings"]
     nxt, why = dict(prev), []
+    # learn from the last round: if adding repeats did not shrink the noise,
+    # the noise comes from the machine (e.g. a shared cloud VM), not from too
+    # few samples - more repeats would only waste time
+    if len(history) > 1 and s["noisy_tests"]:
+        before = history[-2]["summary"]
+        same = [t for t in s["noisy_tests"] if t in before["noisy_tests"]]
+        if same and prev["repeats"] > history[-2]["settings"]["repeats"]:
+            stuck = [t for t in same if s["cv_pct"][t] > 0.8 * before["cv_pct"][t]]
+            if stuck:
+                return {"stop": True, "unreliable": stuck,
+                        "reason": f"{', '.join(stuck)} still varies "
+                                  f"{', '.join(str(s['cv_pct'][t]) + '%' for t in stuck)} after going from "
+                                  f"{history[-2]['settings']['repeats']} to {prev['repeats']} repeats: the noise "
+                                  "comes from this machine, not from too few samples; marked unreliable here"}
     if s["noisy_tests"] and prev["repeats"] < LIMITS["repeats"][1]:
         nxt["repeats"] = clamp("repeats", prev["repeats"] + 5)
         why.append(f"{', '.join(s['noisy_tests'])} varied more than {CV_LIMIT}% "
@@ -191,13 +207,16 @@ def main():
 
     log = {"label": a.label, "planner": a.planner,
            "finished": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-           "rounds": history, "accepted": bool(plan and plan["stop"]),
+           "rounds": history, "accepted": bool(plan and plan["stop"] and not plan.get("unreliable")),
+           "unreliable_tests": (plan or {}).get("unreliable", []),
            "final_fingerprint": history[-1]["summary"]["fingerprint"]}
     path = os.path.join(a.out, f"{a.label}-agent-log.json")
     with open(path, "w") as f:
         json.dump(log, f, indent=1)
-    print(f"\nsaved {path}: {len(history)} round(s), "
-          f"{'results accepted' if log['accepted'] else 'stopped at max rounds'}")
+    status = ("results accepted" if log["accepted"] else
+              f"unreliable on this machine: {', '.join(log['unreliable_tests'])}" if log["unreliable_tests"]
+              else "stopped at max rounds")
+    print(f"\nsaved {path}: {len(history)} round(s), {status}")
 
 
 if __name__ == "__main__":

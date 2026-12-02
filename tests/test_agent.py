@@ -63,3 +63,17 @@ def test_claude_plan_is_clamped(monkeypatch):
     monkeypatch.setattr(anthropic, "Anthropic", lambda: fake)
     p = agent.plan_claude([round_(drop=40)])
     assert p["repeats"] == 15 and p["sustain"] == 300 and p["planner"].startswith("claude")
+
+
+def test_stops_when_more_repeats_do_not_help():
+    r1 = round_(cv=13.9, repeats=3)
+    r2 = round_(cv=12.8, repeats=8)
+    p = agent.plan_rules([r1, r2])
+    assert p["stop"] is True and p["unreliable"] == ["cpu_x1"]
+
+
+def test_keeps_going_when_repeats_help():
+    r1 = round_(cv=15.5, repeats=3)
+    r2 = round_(cv=6.0, repeats=8)   # still noisy but clearly improving
+    p = agent.plan_rules([r1, r2])
+    assert not p["stop"] and p["repeats"] == 13
